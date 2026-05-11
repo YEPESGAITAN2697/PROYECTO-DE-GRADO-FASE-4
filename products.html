@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Marketplace Artesanal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="panel-body">
+
+  <!-- HEADER -->
+  <header class="panel-header">
+    <h1>🛍️ Marketplace Artesanal</h1>
+    <button onclick="back()" class="btn secondary">Volver</button>
+  </header>
+
+  <!-- BUSCADOR -->
+  
+
+  <!-- GRID PRODUCTOS -->
+  <div id="grid" class="market-grid"></div>
+
+  <!-- 🛒 CARRITO -->
+ 
+  <!-- FORMULARIO VENDER -->
+  <div class="sell-box">
+
+    <h2>Vender producto</h2>
+
+    <input id="nombre" placeholder="Nombre" />
+
+    <input id="precio" placeholder="Precio" />
+
+    <input
+      id="tipo"
+      placeholder="Tipo (artesania/natural)"
+    />
+
+    <!-- SUBIR IMAGEN -->
+    <input
+      type="file"
+      id="imagenFile"
+      accept="image/*"
+    />
+
+    <!-- PREVIEW -->
+    <img
+      id="preview"
+      class="preview-img"
+      src=""
+    />
+
+    <button onclick="addProduct()" class="btn primary">
+      Publicar producto
+    </button>
+
+  </div>
+
+<script>
+
+let imageBase64 = "";
+let productos = [];
+
+/* =========================
+   📷 CONVERTIR IMAGEN
+========================= */
+
+document
+.getElementById("imagenFile")
+.addEventListener("change", function(event){
+
+  const file = event.target.files[0];
+
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+
+    imageBase64 = e.target.result;
+
+    // preview
+    document.getElementById("preview").src = imageBase64;
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+/* =========================
+   🔙 VOLVER
+========================= */
+
+function back(){
+  window.location.href = "panel.html";
+}
+
+/* =========================
+   🔐 PROTECCIÓN LOGIN
+========================= */
+
+if(!localStorage.getItem("user")){
+  window.location.href = "login.html";
+}
+
+/* =========================
+   📦 CARGAR PRODUCTOS
+========================= */
+
+async function loadProducts(){
+
+  const res = await fetch("/api/products");
+
+  productos = await res.json();
+
+  render(productos);
+}
+
+/* =========================
+   🎨 RENDER PRODUCTOS
+========================= */
+
+
+/* =========================
+   🔎 FILTRAR
+========================= */
+
+
+/* =========================
+   ➕ AGREGAR PRODUCTO
+========================= */
+
+async function addProduct(){
+
+  const nombre =
+    document.getElementById("nombre").value;
+
+  const precio =
+    document.getElementById("precio").value;
+
+  const tipo =
+    document.getElementById("tipo").value;
+
+  const imagen = imageBase64;
+
+  if(!nombre || !precio){
+
+    alert("Completa los campos");
+
+    return;
+  }
+
+  await fetch("/api/products", {
+
+    method:"POST",
+
+    headers:{
+      "Content-Type":"application/json"
+    },
+
+    body: JSON.stringify({
+      nombre,
+      precio,
+      tipo,
+      imagen
+    })
+
+  });
+
+  // limpiar formulario
+  document.getElementById("nombre").value = "";
+
+  document.getElementById("precio").value = "";
+
+  document.getElementById("tipo").value = "";
+
+  document.getElementById("imagenFile").value = "";
+
+  document.getElementById("preview").src = "";
+
+  imageBase64 = "";
+
+  alert("Producto publicado");
+
+  loadProducts();
+}
+
+/* =========================
+   📞 CONTACTAR
+========================= */
+
+function contactar(nombre){
+
+  alert(
+    "Contactar vendedor de: " + nombre
+  );
+}
+
+loadProducts();
+
+renderCart();
+
+</script>
+
+</body>
+</html>
+

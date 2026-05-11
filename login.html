@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Login</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+
+<body class="login-body">
+
+  <div class="login-wrapper">
+
+    <!-- TÍTULO -->
+    <h1 class="title">Te damos la bienvenida</h1>
+    <p class="subtitle">
+      Accede a la plataforma de artesanías del Guainía
+    </p>
+
+    <!-- CARD -->
+    <div class="login-box">
+
+      <!-- GOOGLE -->
+      <button class="btn google">
+        <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="18">
+        Continuar con Google
+      </button>
+
+      <!-- DIVISOR -->
+      <div class="divider">
+        <span>O</span>
+      </div>
+
+      <!-- INPUT EMAIL -->
+      <input id="email" placeholder="nombre@empresa.com"/>
+
+      <!-- INPUT PASSWORD -->
+      <input id="password" type="password" placeholder="Contraseña"/>
+
+      <!-- BOTÓN LOGIN -->
+      <button onclick="login()" class="btn primary">
+        Continuar
+      </button>
+
+      <!-- FOOTER -->
+      <p class="terms">
+        Al continuar, aceptas <span>Condiciones del servicio</span> y <span>Política de privacidad</span>
+      </p>
+
+      <p class="login-link">
+        ¿Ya tienes una cuenta? <span>Iniciar sesión</span>
+      </p>
+
+    </div>
+
+  </div>
+
+<script>
+function login(){
+
+  // 🔐 CREDENCIALES (puedes cambiarlas)
+  const USER = "guainia";
+  const PASS = "12345";
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  if(email === USER && password === PASS){
+    localStorage.setItem("user", email);
+    window.location.href = "panel.html"; // nueva interfaz
+  } else {
+    alert("Credenciales incorrectas");
+  }
+}
+</script>
+
+</body>
+</html>

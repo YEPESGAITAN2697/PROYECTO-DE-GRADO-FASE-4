@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel - Guainía</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="panel-body">
+
+  <!-- HEADER -->
+  <header class="panel-header">
+    <h1>🌿 Plataforma Guainía</h1>
+    <button onclick="logout()" class="btn secondary">Cerrar sesión</button>
+  </header>
+
+  <div class="panel-container">
+
+  <div class="panel-buttons">
+
+    <!-- CATÁLOGO -->
+    <button
+      onclick="goCatalogo()"
+      class="panel-btn"
+    >
+      <span class="icon">🛒</span>
+
+      <div>
+        <h3>Explorar catálogo</h3>
+        <p>
+          Descubre artesanías y productos
+          ancestrales del Guainía.
+        </p>
+      </div>
+    </button>
+
+    <!-- PUBLICAR -->
+    <button
+      onclick="goProducts()"
+      class="panel-btn"
+    >
+      <span class="icon">👨‍🎨</span>
+
+      <div>
+        <h3>Publicar artesanías</h3>
+        <p>
+          Comparte y comercializa productos
+          culturales y naturales.
+        </p>
+      </div>
+    </button>
+
+    <!-- SABERES -->
+    <button
+      onclick="goSaberes()"
+      class="panel-btn"
+    >
+      <span class="icon">🌿</span>
+
+      <div>
+        <h3>Saberes culturales</h3>
+        <p>
+          Explora conocimientos indígenas
+          y tradiciones ancestrales.
+        </p>
+      </div>
+    </button>
+
+  </div>
+
+</div>
+<script>
+function goCatalogo(){
+  window.location.href = "catalogo.html";
+}
+
+function goProducts(){
+  window.location.href = "products.html";
+}
+
+function goSaberes(){
+  window.location.href = "saberes.html";
+}
+function logout(){
+
+  // eliminar sesión
+  localStorage.removeItem("user");
+
+  // volver al inicio
+  window.location.href = "index.html";
+}
+// 🔒 PROTECCIÓN BÁSICA
+//IMPORTANTE PARA NO BORAR AL USUARIO SE PUEDE SIMPLENETE QUITAR LOS SLAS DESDE EL IF Y ELIMINAR SI SE REQUIRE LA FUNCION DE ARRIBA
+//if(!localStorage.getItem("user")){
+ // window.location.href = "login.html";
+//}
+</script>
+
+</body>
+</html>

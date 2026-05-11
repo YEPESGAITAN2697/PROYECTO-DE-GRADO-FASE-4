@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="center">
+  <div class="card">
+    <h2>Panel Artesano</h2>
+    <input id="nombre" placeholder="Nombre del producto"/>
+    <input id="precio" placeholder="Precio"/>
+    <button onclick="addProduct()" class="btn primary">Guardar</button>
+  </div>
+
+<script>
+async function addProduct(){
+ await fetch("/api/products",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body: JSON.stringify({
+    nombre:document.getElementById("nombre").value,
+    precio:document.getElementById("precio").value
+  })
+ });
+ alert("Producto guardado");
+}
+</script>
+</body>
+</html>

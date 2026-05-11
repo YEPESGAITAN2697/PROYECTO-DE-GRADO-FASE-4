@@ -1,0 +1,549 @@
+body { margin:0; font-family: Arial; background:#0f172a; color:white; }
+.hero { background: url('assets/mavicure.jpg') center/cover no-repeat; height: 90vh; display:flex; align-items:center; justify-content:center;}
+.overlay { background: rgba(0,0,0,0.5); padding:40px; text-align:center;}
+.btn { padding:10px 20px; border-radius:5px; margin:5px; text-decoration:none; cursor:pointer;}
+.primary { background:#16a34a; color:white;}
+.secondary { background:#2563eb; color:white;}
+.section { padding:40px; text-align:center;}
+.grid { display:flex; flex-wrap:wrap; gap:15px; justify-content:center;}
+.card { background:#1e293b; padding:20px; border-radius:10px;}
+input { display:block; margin:10px auto; padding:8px;}
+.center { display:flex; justify-content:center; align-items:center; height:100vh;}
+footer { text-align:center; padding:20px; background:#020617;}
+
+/* ===== LOGIN MODERNO (AGREGADO SEGURO) ===== */
+
+.login-body {
+  font-family: Arial, sans-serif;
+  background: #f5f6f8; /* diferente al fondo oscuro general */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.login-wrapper {
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.title {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #111111; /* importante para que no quede blanco */
+}
+
+.subtitle {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.login-box {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* INPUTS SOLO LOGIN (no afecta los demás) */
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* BOTONES */
+.btn.google {
+  background: #fff;
+  border: 1px solid #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn.primary {
+  background: #0073ea;
+  color: white;
+}
+
+.btn.primary:hover {
+  background: #005bb5;
+}
+
+/* DIVISOR */
+.divider {
+  margin: 20px 0;
+  position: relative;
+}
+
+.divider span {
+  background: white;
+  padding: 0 10px;
+  color: #666;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: #ddd;
+  top: 50%;
+  left: 0;
+  z-index: -1;
+}
+
+/* TEXTOS */
+.terms {
+  font-size: 12px;
+  color: #666;
+  margin-top: 15px;
+}
+
+.terms span {
+  color: #0073ea;
+  cursor: pointer;
+}
+
+.login-link {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.login-link span {
+  color: #0073ea;
+  cursor: pointer;
+}
+
+/* ===== PANEL PRINCIPAL ===== */
+
+.panel-body {
+  margin: 0;
+  font-family: Arial;
+  background: url('assets/mavicure.jpg') center/cover no-repeat;
+  color: white;
+}
+
+/* HEADER */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.6);
+}
+
+/* CONTENEDOR */
+.panel-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 100px;
+  flex-wrap: wrap;
+}
+
+/* TARJETAS */
+.panel-card {
+  background: rgba(0,0,0,0.6);
+  padding: 30px;
+  border-radius: 15px;
+  width: 250px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.panel-card:hover {
+  transform: scale(1.05);
+  background: rgba(0,0,0,0.8);
+}
+
+/* ===== PRODUCTOS ===== */
+
+.products-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 50px;
+  flex-wrap: wrap;
+}
+
+.item {
+  background: rgba(255,255,255,0.1);
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+/* ===== MARKETPLACE ===== */
+
+.market-top {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px;
+}
+
+.market-top input, .market-top select {
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+/* GRID */
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* CARD PRODUCTO */
+.card-product {
+  background: rgba(0,0,0,0.6);
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card-product:hover {
+  transform: scale(1.05);
+}
+
+.card-product img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* TAG */
+.tag {
+  display: inline-block;
+  margin: 5px;
+  padding: 5px 10px;
+  background: #16a34a;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+/* FORM VENDER */
+.sell-box {
+  background: rgba(0,0,0,0.7);
+  padding: 20px;
+  margin: 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.sell-box input {
+  display: block;
+  width: 80%;
+  margin: 10px auto;
+  padding: 10px;
+}
+/* ===== CARRITO ===== */
+
+.cart-box {
+  position: fixed;
+  right: 20px;
+  top: 100px;
+  width: 250px;
+  background: rgba(0,0,0,0.8);
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0;
+}
+/* ===== SABERES CULTURALES ===== */
+
+.saberes-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+/* HEADER */
+.saberes-header {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px 40px;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
+}
+
+.saberes-header nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+.saberes-header nav .active {
+  background: #6b7d52;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+/* HERO */
+.saberes-hero {
+  height: 100vh;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)),
+    url('assets/mavicure.jpg');
+
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  align-items: center;
+}
+
+.overlay-dark {
+  width: 100%;
+  padding-left: 80px;
+}
+
+.hero-text {
+  max-width: 600px;
+  color: white;
+}
+
+.hero-text h1 {
+  font-size: 60px;
+  line-height: 1.2;
+}
+
+.hero-text p {
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+/* PANEL */
+.saberes-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+
+  width: 420px;
+  height: 100vh;
+
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(10px);
+
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* TOP */
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-top h2 {
+  color: #1f2937;
+}
+
+.panel-top span {
+  cursor: pointer;
+  font-size: 28px;
+}
+
+/* DESCRIPTION */
+.panel-description {
+  color: #555;
+  margin: 20px 0;
+  line-height: 1.5;
+}
+
+/* ITEMS */
+.saber-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px;
+  margin-bottom: 15px;
+
+  border-radius: 10px;
+  background: #f4f4f4;
+
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.saber-item:hover {
+  background: #e7eadf;
+  transform: translateX(-5px);
+}
+
+.saber-item h3 {
+  margin: 0;
+  color: #2d3b24;
+}
+
+.saber-item p {
+  margin-top: 5px;
+  font-size: 14px;
+  color: #666;
+}
+
+.footer-panel {
+  margin-top: 30px;
+  font-size: 14px;
+  color: #777;
+}
+/* ===== PREVIEW IMAGEN ===== */
+
+.preview-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+
+  margin-top: 10px;
+  border-radius: 10px;
+
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* ===== BOTONES PANEL ===== */
+
+.panel-buttons{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+
+/* botón cultural */
+.cultural{
+  background:#6b7d52;
+  color:white;
+}
+/* =========================
+   PANEL MODERNO 2026
+========================= */
+
+.panel-container{
+  display:flex;
+  justify-content:center;
+  margin-top:40px;
+}
+
+.panel-buttons{
+
+  width:90%;
+  max-width:1100px;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(280px,1fr));
+
+  gap:25px;
+}
+
+/* BOTONES */
+.panel-btn{
+
+  background:
+    rgba(255,255,255,0.08);
+
+  border:
+    1px solid rgba(255,255,255,0.15);
+
+  backdrop-filter: blur(12px);
+
+  border-radius:25px;
+
+  padding:30px;
+
+  display:flex;
+  align-items:center;
+  gap:20px;
+
+  cursor:pointer;
+
+  transition:0.4s;
+
+  color:white;
+
+  box-shadow:
+    0 8px 25px rgba(0,0,0,0.35);
+
+  text-align:left;
+}
+
+/* HOVER */
+.panel-btn:hover{
+
+  transform:
+    translateY(-8px) scale(1.02);
+
+  background:
+    rgba(255,255,255,0.12);
+
+  box-shadow:
+    0 15px 35px rgba(0,0,0,0.45);
+}
+
+/* ICONOS */
+.panel-btn .icon{
+
+  font-size:50px;
+
+  min-width:70px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* TITULOS */
+.panel-btn h3{
+
+  margin:0;
+
+  font-size:24px;
+
+  margin-bottom:10px;
+}
+
+/* TEXTO */
+.panel-btn p{
+
+  margin:0;
+
+  color:#d1d5db;
+
+  line-height:1.5;
+}

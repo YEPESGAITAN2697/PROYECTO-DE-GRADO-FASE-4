@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Catalogo Artesanal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="panel-body">
+
+  <!-- HEADER -->
+  <header class="panel-header">
+    <h1>🛍️ Catalogo Artesanal</h1>
+    <button onclick="back()" class="btn secondary">Volver</button>
+  </header>
+
+  <!-- BUSCADOR -->
+  <div class="market-top">
+
+    <input
+      id="search"
+      placeholder="Buscar productos..."
+      oninput="filtrar()"
+    />
+
+    <select id="filtro" onchange="filtrar()">
+      <option value="">Todos</option>
+      <option value="artesania">Artesanía</option>
+      <option value="natural">Natural</option>
+    </select>
+
+  </div>
+
+  <!-- GRID PRODUCTOS -->
+  <div id="grid" class="market-grid"></div>
+
+  <!-- 🛒 CARRITO -->
+  <div class="cart-box">
+
+    <h2>🛒 Carrito</h2>
+
+    <div id="cart-items"></div>
+
+    <h3 id="total">Total: $0</h3>
+
+    <button onclick="checkout()" class="btn primary">
+      Finalizar compra
+    </button>
+
+  </div>
+
+  
+<script>
+
+let imageBase64 = "";
+let productos = [];
+
+/* =========================
+   📷 CONVERTIR IMAGEN
+========================= */
+
+document
+.getElementById("imagenFile")
+.addEventListener("change", function(event){
+
+  const file = event.target.files[0];
+
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+
+    imageBase64 = e.target.result;
+
+    // preview
+    document.getElementById("preview").src = imageBase64;
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+/* =========================
+   🔙 VOLVER
+========================= */
+
+function back(){
+  window.location.href = "index.html";
+}
+
+/* =========================
+   🔐 PROTECCIÓN LOGIN
+========================= */
+
+if(!localStorage.getItem("user")){
+  window.location.href = "login.html";
+}
+
+/* =========================
+   📦 CARGAR PRODUCTOS
+========================= */
+
+async function loadProducts(){
+
+  const res = await fetch("/api/products");
+
+  productos = await res.json();
+
+  render(productos);
+}
+
+/* =========================
+   🎨 RENDER PRODUCTOS
+========================= */
+
+function render(lista){
+
+  const grid = document.getElementById("grid");
+
+  grid.innerHTML = "";
+
+  lista.forEach((p, index) => {
+
+    grid.innerHTML += `
+
+      <div class="card-product">
+
+        <img
+          src="${p.imagen ? p.imagen : 'https://via.placeholder.com/200'}"
+        />
+
+        <h3>${p.nombre}</h3>
+
+        <p>$${p.precio}</p>
+
+        <span class="tag">${p.tipo}</span>
+
+        <button
+          class="btn primary"
+          onclick="addToCart(productos[${index}])"
+        >
+          🛒 Agregar
+        </button>
+
+        <button
+          class="btn secondary"
+          onclick="contactar('${p.nombre}')"
+        >
+          Contactar
+        </button>
+
+      </div>
+
+    `;
+  });
+}
+
+/* =========================
+   🔎 FILTRAR
+========================= */
+
+function filtrar(){
+
+  const texto =
+    document.getElementById("search")
+    .value
+    .toLowerCase();
+
+  const tipo =
+    document.getElementById("filtro")
+    .value;
+
+  const filtrados = productos.filter(p => {
+
+    return (
+
+      p.nombre.toLowerCase().includes(texto)
+
+      &&
+
+      (tipo === "" || p.tipo === tipo)
+
+    );
+
+  });
+
+  render(filtrados);
+}
+
+/* =========================
+   ➕ AGREGAR PRODUCTO
+========================= */
+
+async function addProduct(){
+
+  const nombre =
+    document.getElementById("nombre").value;
+
+  const precio =
+    document.getElementById("precio").value;
+
+  const tipo =
+    document.getElementById("tipo").value;
+
+  const imagen = imageBase64;
+
+  if(!nombre || !precio){
+
+    alert("Completa los campos");
+
+    return;
+  }
+
+  await fetch("/api/products", {
+
+    method:"POST",
+
+    headers:{
+      "Content-Type":"application/json"
+    },
+
+    body: JSON.stringify({
+      nombre,
+      precio,
+      tipo,
+      imagen
+    })
+
+  });
+
+  // limpiar formulario
+  document.getElementById("nombre").value = "";
+
+  document.getElementById("precio").value = "";
+
+  document.getElementById("tipo").value = "";
+
+  document.getElementById("imagenFile").value = "";
+
+  document.getElementById("preview").src = "";
+
+  imageBase64 = "";
+
+  alert("Producto publicado");
+
+  loadProducts();
+}
+
+/* =========================
+   📞 CONTACTAR
+========================= */
+
+function contactar(nombre){
+
+  alert(
+    "Contactar vendedor de: " + nombre
+  );
+}
+
+/* =========================
+   🛒 CARRITO
+========================= */
+
+function getCart(){
+
+  return JSON.parse(
+    localStorage.getItem("cart")
+  ) || [];
+}
+
+function saveCart(cart){
+
+  localStorage.setItem(
+    "cart",
+    JSON.stringify(cart)
+  );
+}
+
+/* =========================
+   ➕ AGREGAR CARRITO
+========================= */
+
+function addToCart(product){
+
+  const cart = getCart();
+
+  cart.push(product);
+
+  saveCart(cart);
+
+  alert("Producto agregado al carrito");
+
+  renderCart();
+}
+
+/* =========================
+   🧾 RENDER CARRITO
+========================= */
+
+function renderCart(){
+
+  const cart = getCart();
+
+  const container =
+    document.getElementById("cart-items");
+
+  container.innerHTML = "";
+
+  let total = 0;
+
+  cart.forEach((p, i) => {
+
+    total += parseFloat(p.precio);
+
+    container.innerHTML += `
+
+      <div class="cart-item">
+
+        ${p.nombre} - $${p.precio}
+
+        <button onclick="removeItem(${i})">
+          ❌
+        </button>
+
+      </div>
+
+    `;
+  });
+
+  document.getElementById("total")
+  .innerText = "Total: $" + total;
+}
+
+/* =========================
+   ❌ ELIMINAR ITEM
+========================= */
+
+function removeItem(index){
+
+  const cart = getCart();
+
+  cart.splice(index, 1);
+
+  saveCart(cart);
+
+  renderCart();
+}
+
+/* =========================
+   💳 CHECKOUT
+========================= */
+
+function checkout(){
+
+  alert("Compra realizada con éxito 🎉");
+
+  localStorage.removeItem("cart");
+
+  renderCart();
+}
+
+/* =========================
+   🚀 INICIAR
+========================= */
+
+loadProducts();
+
+renderCart();
+
+</script>
+
+</body>
+</html>
+
